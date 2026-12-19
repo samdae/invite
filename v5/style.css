@@ -1,0 +1,502 @@
+/* V5 — Nocturne Champagne (Dark Obsidian & Champagne Gold Cinematic Evening) */
+:root {
+  --v5-bg: #0e0d0c;
+  --v5-card: #171513;
+  --v5-gold: #d8c198;
+  --v5-ivory: #f5efe6;
+  --v5-bronze: #a0927c;
+  --v5-line: rgba(216, 193, 152, 0.22);
+  --v5-display: "Cinzel", serif;
+  --v5-serif: "Cormorant Garamond", "Noto Serif KR", serif;
+  --v5-kr: "Noto Serif KR", serif;
+
+  --core-bg: var(--v5-bg);
+  --core-surface: var(--v5-card);
+  --core-ink: var(--v5-ivory);
+  --core-muted: var(--v5-bronze);
+  --core-accent: var(--v5-gold);
+  --core-accent-ink: #0e0d0c;
+  --core-border: var(--v5-line);
+  --core-sheet-bg: #171513;
+  --core-sheet-ink: #f5efe6;
+  --core-input-bg: rgba(255, 255, 255, 0.05);
+  --core-pill-bg: rgba(14, 13, 12, 0.78);
+  --core-pill-ink: #f5efe6;
+  --core-pill-border: rgba(216, 193, 152, 0.34);
+  --core-pill-active-bg: #d8c198;
+  --core-pill-active-ink: #0e0d0c;
+}
+
+.invite-canvas {
+  background: #070606;
+}
+
+.v5-shell {
+  background: var(--v5-bg);
+  color: var(--v5-ivory);
+  background-image:
+    radial-gradient(circle at 50% 34%, rgba(216, 193, 152, 0.09), transparent 44%),
+    radial-gradient(circle at 50% 78%, rgba(216, 193, 152, 0.07), transparent 40%);
+}
+
+/* Full-bleed Movie-Poster Hero */
+.v5-hero {
+  position: relative;
+  min-height: min(100vh, 880px);
+  min-height: min(100svh, 880px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #0a0908;
+}
+
+.v5-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.v5-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 13, 12, 0.62) 0%, rgba(14, 13, 12, 0.08) 32%, rgba(14, 13, 12, 0.32) 62%, #0e0d0c 100%);
+  pointer-events: none;
+}
+
+.v5-hero-top {
+  position: relative;
+  z-index: 2;
+  padding: 66px 24px 0;
+  text-align: center;
+}
+
+.v5-foil-eyebrow {
+  margin: 0;
+  font-family: var(--v5-display);
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  color: var(--v5-gold);
+}
+
+.v5-hero-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 0 24px 36px;
+  text-align: center;
+}
+
+.v5-credits {
+  margin: 0 0 10px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(245, 239, 230, 0.72);
+}
+
+.v5-title {
+  margin: 0;
+  font-family: var(--v5-display);
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  color: var(--v5-ivory);
+}
+
+.v5-title span {
+  display: block;
+}
+
+.v5-title em {
+  display: block;
+  font-family: var(--v5-serif);
+  font-size: 22px;
+  color: var(--v5-gold);
+  margin: 2px 0;
+}
+
+.v5-hero-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--v5-gold);
+  margin: 18px auto 14px;
+  opacity: 0.7;
+}
+
+.v5-hero-date {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--v5-gold);
+  line-height: 1.6;
+}
+
+.v5-scroll-cue {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  color: rgba(245, 239, 230, 0.45);
+}
+
+/* Sections */
+.v5-section {
+  padding: 58px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(216, 193, 152, 0.12);
+}
+
+.v5-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--v5-display);
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--v5-gold);
+}
+
+.v5-heading {
+  margin: 0 0 20px;
+  font-family: var(--v5-kr);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--v5-ivory);
+}
+
+.v5-subcopy {
+  margin: -8px 0 20px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--v5-bronze);
+}
+
+/* Glass Card */
+.v5-glass-card {
+  background: rgba(23, 21, 19, 0.84);
+  border: 1px solid var(--v5-line);
+  padding: 28px 20px;
+  border-radius: 4px;
+}
+
+.v5-prose {
+  margin: 0 0 26px;
+  font-family: var(--v5-kr);
+  font-size: 13.5px;
+  line-height: 2.05;
+  color: rgba(245, 239, 230, 0.88);
+}
+
+.v5-lineage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0;
+  margin-bottom: 22px;
+  border-top: 1px solid var(--v5-line);
+  border-bottom: 1px solid var(--v5-line);
+  font-family: var(--v5-kr);
+}
+
+.v5-lineage div {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13.5px;
+}
+
+.v5-lineage small {
+  font-size: 11px;
+  color: var(--v5-bronze);
+}
+
+.v5-lineage strong {
+  color: var(--v5-gold);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.v5-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border: 1px solid var(--v5-gold);
+  color: var(--v5-gold);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.v5-gold-outline:hover {
+  background: var(--v5-gold);
+  color: var(--v5-bg);
+}
+
+/* Timetable */
+.v5-timetable {
+  border-top: 1px solid var(--v5-line);
+  text-align: left;
+}
+
+.v5-tt-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 6px;
+  border-bottom: 1px solid var(--v5-line);
+}
+
+.v5-tt-time {
+  font-family: var(--v5-display);
+  font-size: 17px;
+  color: var(--v5-gold);
+  letter-spacing: 0.08em;
+}
+
+.v5-tt-info strong {
+  display: block;
+  font-family: var(--v5-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--v5-ivory);
+}
+
+.v5-tt-info span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--v5-bronze);
+}
+
+/* Dark Gold Calendar */
+.v5-date-en {
+  margin: 0 0 12px;
+  font-family: var(--v5-serif);
+  font-style: italic;
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--v5-ivory);
+}
+
+.v5-cal-card {
+  background: var(--v5-card);
+  border: 1px solid var(--v5-line);
+  padding: 18px 10px;
+}
+
+.v5-cal-card .cal-weekday {
+  font-size: 11px;
+  color: var(--v5-bronze);
+}
+
+.v5-cal-card .cal-cell {
+  font-family: var(--v5-serif);
+  font-size: 14px;
+  color: rgba(245, 239, 230, 0.85);
+}
+
+.v5-cal-card .cal-cell.is-sun {
+  color: #cf8a72;
+}
+
+.v5-cal-card .cal-cell.is-wedding-day span {
+  border: 1.5px solid var(--v5-gold);
+  background: rgba(216, 193, 152, 0.18);
+  color: var(--v5-gold);
+  font-weight: 600;
+}
+
+.v5-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.v5-cd-tile {
+  background: var(--v5-card);
+  border: 1px solid var(--v5-line);
+  padding: 12px 4px;
+}
+
+.v5-cd-tile strong {
+  display: block;
+  font-family: var(--v5-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--v5-gold);
+}
+
+.v5-cd-tile span {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--v5-bronze);
+}
+
+/* Cinema Gallery */
+.v5-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.v5-gallery .gal-card {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid rgba(216, 193, 152, 0.14);
+  background: #1a1816;
+}
+
+.v5-gallery .gal-card:nth-child(7) {
+  grid-column: span 2;
+  aspect-ratio: 4 / 3;
+}
+
+.v5-gallery .gal-card:nth-child(8) {
+  grid-column: span 2;
+  aspect-ratio: 4 / 5;
+}
+
+/* Venue */
+.v5-text-gold {
+  font-size: 12px;
+  color: var(--v5-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-bottom: 18px;
+}
+
+.v5-map-card {
+  border: 1px solid var(--v5-line);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.v5-map-nav .map-nav-btn {
+  background: var(--v5-card);
+  color: var(--v5-ivory);
+  border-color: var(--v5-line);
+  border-radius: 2px;
+}
+
+.v5-transit {
+  margin-top: 20px;
+  text-align: left;
+  border-top: 1px solid var(--v5-line);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v5-transit div {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.v5-transit b {
+  color: var(--v5-gold);
+  font-weight: 500;
+}
+
+.v5-transit span {
+  color: rgba(245, 239, 230, 0.78);
+}
+
+/* Accounts */
+.v5-accounts {
+  text-align: left;
+}
+
+.v5-accounts .acc-group {
+  background: var(--v5-card);
+  border: 1px solid var(--v5-line);
+}
+
+.v5-accounts .acc-copy {
+  border-color: var(--v5-gold);
+  color: var(--v5-gold);
+  border-radius: 2px;
+}
+
+/* Guestbook */
+.v5-gb-list {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v5-gb-list .gb-item {
+  background: var(--v5-card);
+  border: 1px solid var(--v5-line);
+  padding: 15px 16px;
+}
+
+.v5-gb-list .gb-author {
+  color: var(--v5-gold);
+}
+
+/* Footer */
+.v5-footer {
+  padding: 58px 24px 56px;
+  text-align: center;
+  border-top: 1px solid var(--v5-line);
+  background: #090807;
+}
+
+.v5-gold-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--v5-gold);
+  color: #0e0d0c;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.v5-share-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+  font-size: 12.5px;
+  color: var(--v5-bronze);
+}
+
+.v5-share-row button:hover {
+  color: var(--v5-gold);
+}
+
+.v5-fin {
+  margin: 44px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.v5-fin span {
+  font-family: var(--v5-display);
+  font-size: 15px;
+  letter-spacing: 0.36em;
+  color: var(--v5-gold);
+}
+
+.v5-fin small {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(245, 239, 230, 0.45);
+}

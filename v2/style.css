@@ -1,0 +1,562 @@
+/* V2 — Jardin Botanique (Sage Green & Warm Cream Romantic Garden) */
+:root {
+  --v2-bg: #fbf9f4;
+  --v2-card: #f2efe5;
+  --v2-sage: #6f826a;
+  --v2-olive: #2f3d2d;
+  --v2-gold: #b89b6a;
+  --v2-muted: #6c7366;
+  --v2-border: rgba(47, 61, 45, 0.12);
+  --v2-serif: "Playfair Display", Georgia, serif;
+  --v2-kr: "Gowun Batang", serif;
+
+  --core-bg: var(--v2-bg);
+  --core-surface: #ffffff;
+  --core-ink: var(--v2-olive);
+  --core-muted: var(--v2-muted);
+  --core-accent: var(--v2-sage);
+  --core-accent-ink: #fbf9f4;
+  --core-border: var(--v2-border);
+  --core-sheet-bg: #fbf9f4;
+  --core-sheet-ink: var(--v2-olive);
+  --core-input-bg: #ffffff;
+  --core-pill-bg: rgba(251, 249, 244, 0.9);
+  --core-pill-ink: var(--v2-olive);
+  --core-pill-border: rgba(111, 130, 106, 0.25);
+  --core-pill-active-bg: var(--v2-sage);
+  --core-pill-active-ink: #fbf9f4;
+}
+
+.invite-canvas {
+  background: #e6eadf;
+}
+
+.v2-shell {
+  position: relative;
+  background: var(--v2-bg);
+  color: var(--v2-olive);
+  padding-bottom: 92px;
+}
+
+/* Subtle floating botanical light motes */
+.v2-motes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.v2-motes span {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 80% 0 80% 0;
+  background: rgba(111, 130, 106, 0.14);
+  animation: v2-drift 14s ease-in-out infinite;
+}
+
+.v2-motes span:nth-child(1) { top: 8%; left: 16%; animation-delay: 0s; }
+.v2-motes span:nth-child(2) { top: 22%; left: 82%; animation-delay: 3s; width: 6px; height: 9px; background: rgba(184, 155, 106, 0.2); }
+.v2-motes span:nth-child(3) { top: 48%; left: 10%; animation-delay: 6s; }
+.v2-motes span:nth-child(4) { top: 68%; left: 88%; animation-delay: 9s; width: 7px; height: 10px; }
+.v2-motes span:nth-child(5) { top: 84%; left: 26%; animation-delay: 4s; background: rgba(184, 155, 106, 0.16); }
+
+@keyframes v2-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.45; }
+  50% { transform: translate(10px, 18px) rotate(28deg); opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-motes { display: none; }
+}
+
+/* Arch Hero */
+.v2-hero {
+  position: relative;
+  z-index: 3;
+  padding: 66px 26px 40px;
+  text-align: center;
+}
+
+.v2-crest {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.v2-eyebrow {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--v2-sage);
+  font-weight: 600;
+}
+
+.v2-names {
+  margin: 10px 0 4px;
+  font-family: var(--v2-kr);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.v2-sep {
+  color: var(--v2-gold);
+  font-weight: 400;
+}
+
+.v2-sub-en {
+  margin: 0 0 26px;
+  font-family: var(--v2-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--v2-muted);
+}
+
+.v2-arch-wrap {
+  position: relative;
+  max-width: 310px;
+  margin: 0 auto 24px;
+}
+
+.v2-arch-border {
+  position: absolute;
+  inset: -8px -8px 8px 8px;
+  border-radius: 999px 999px 18px 18px;
+  border: 1px solid rgba(184, 155, 106, 0.45);
+  pointer-events: none;
+}
+
+.v2-arch-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  background: #e7ebe1;
+  box-shadow: 0 18px 40px rgba(47, 61, 45, 0.12);
+}
+
+.v2-hero-date {
+  margin: 0;
+  font-family: var(--v2-kr);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--v2-muted);
+}
+
+/* Sections */
+.v2-section {
+  position: relative;
+  z-index: 3;
+  padding: 36px 24px;
+}
+
+.v2-sec-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.v2-en-label {
+  margin: 0 0 4px;
+  font-family: var(--v2-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--v2-sage);
+}
+
+.v2-title {
+  margin: 0;
+  font-family: var(--v2-kr);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--v2-olive);
+  letter-spacing: 0.02em;
+}
+
+.v2-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--v2-muted);
+}
+
+/* Letterpress Greeting Card */
+.v2-letter-card {
+  position: relative;
+  padding: 38px 22px 28px;
+  background: var(--v2-card);
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid rgba(111, 130, 106, 0.18);
+}
+
+.v2-wax-seal {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 10px rgba(47, 61, 45, 0.16));
+}
+
+.v2-poem {
+  margin: 18px 0 24px;
+  font-family: var(--v2-kr);
+  font-size: 13.5px;
+  line-height: 2.05;
+  color: #3d4a3b;
+}
+
+.v2-parents-box {
+  padding-top: 18px;
+  border-top: 1px dashed rgba(111, 130, 106, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--v2-kr);
+  font-size: 14px;
+}
+
+.v2-parents-box span {
+  font-size: 12px;
+  color: var(--v2-muted);
+  margin: 0 5px;
+}
+
+.v2-parents-box b {
+  font-size: 15px;
+  color: var(--v2-olive);
+}
+
+/* Vertical Story Timeline */
+.v2-timeline {
+  position: relative;
+  padding-left: 26px;
+  margin-left: 8px;
+  border-left: 1px solid rgba(111, 130, 106, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.v2-tl-item {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--v2-border);
+  border-radius: 14px;
+  padding: 15px 16px;
+}
+
+.v2-tl-dot {
+  position: absolute;
+  left: -32px;
+  top: 20px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--v2-sage);
+  box-shadow: 0 0 0 4px var(--v2-bg);
+}
+
+.v2-tl-date {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--v2-gold);
+  font-weight: 600;
+}
+
+.v2-tl-item h3 {
+  margin: 0 0 6px;
+  font-family: var(--v2-kr);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.v2-tl-item p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--v2-muted);
+}
+
+/* Sage Rounded Calendar */
+.v2-cal-card {
+  background: #eef1e9;
+  border-radius: 22px;
+  padding: 28px 18px 24px;
+  text-align: center;
+  border: 1px solid rgba(111, 130, 106, 0.2);
+}
+
+.v2-cal-title {
+  margin: 2px 0 20px;
+  font-family: var(--v2-kr);
+  font-size: 16px;
+  color: var(--v2-olive);
+}
+
+.v2-cal-title span {
+  color: var(--v2-sage);
+}
+
+.v2-calendar .cal-weekday {
+  font-size: 11.5px;
+  color: var(--v2-muted);
+}
+
+.v2-calendar .cal-cell.is-sun {
+  color: #a96754;
+}
+
+.v2-calendar .cal-cell.is-wedding-day span {
+  background: var(--v2-sage);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(111, 130, 106, 0.35);
+}
+
+.v2-cd-text {
+  margin: 18px 0 12px;
+  font-size: 13px;
+  color: var(--v2-muted);
+}
+
+.v2-cd-text strong {
+  color: var(--v2-olive);
+}
+
+.v2-cd-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.v2-cd-pills div {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 10px 4px;
+}
+
+.v2-cd-pills strong {
+  display: block;
+  font-family: var(--v2-serif);
+  font-size: 20px;
+  color: var(--v2-olive);
+}
+
+.v2-cd-pills span {
+  font-size: 10.5px;
+  color: var(--v2-muted);
+}
+
+/* Horizontal Snap-Scroll Gallery */
+.v2-gal-section {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.v2-gal-section .v2-sec-head {
+  padding: 0 24px;
+}
+
+.v2-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 24px 14px;
+  scrollbar-width: none;
+}
+
+.v2-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.v2-carousel .gal-slide {
+  flex: 0 0 68%;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 8px;
+}
+
+.v2-carousel .gal-slide-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 180px 180px 16px 16px;
+  overflow: hidden;
+  background: #e5e9df;
+  box-shadow: 0 10px 24px rgba(47, 61, 45, 0.1);
+}
+
+.v2-carousel .gal-slide-cap {
+  font-family: var(--v2-kr);
+  font-size: 12.5px;
+  color: var(--v2-olive);
+  text-align: center;
+}
+
+/* Venue Card */
+.v2-venue-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px 18px 20px;
+  border: 1px solid var(--v2-border);
+  text-align: center;
+}
+
+.v2-venue-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--v2-kr);
+  font-size: 16.5px;
+}
+
+.v2-addr {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--v2-muted);
+}
+
+.v2-chip-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(111, 130, 106, 0.35);
+  color: var(--v2-sage);
+  font-size: 11.5px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.v2-map-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--v2-border);
+  margin-bottom: 12px;
+}
+
+.v2-map-nav .map-nav-btn {
+  background: var(--v2-bg);
+  border-radius: 999px;
+  border-color: var(--v2-border);
+}
+
+.v2-transit-list {
+  margin-top: 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(111, 130, 106, 0.3);
+}
+
+.v2-transit-list div {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.v2-transit-list b {
+  color: var(--v2-sage);
+  font-weight: 600;
+}
+
+.v2-transit-list span {
+  color: #465144;
+}
+
+/* Accounts */
+.v2-accounts .acc-group {
+  background: #ffffff;
+  border: 1px solid var(--v2-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.v2-accounts .acc-copy {
+  border-radius: 999px;
+  border-color: rgba(111, 130, 106, 0.4);
+  color: var(--v2-olive);
+}
+
+/* Guestbook */
+.v2-pill-action {
+  margin-top: 14px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--v2-sage);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.v2-gb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-gb-list .gb-item {
+  background: var(--v2-card);
+  border-radius: 14px;
+  padding: 15px 16px;
+  border: 1px solid rgba(111, 130, 106, 0.14);
+}
+
+/* Footer */
+.v2-footer {
+  padding: 20px 24px 32px;
+  text-align: center;
+}
+
+.v2-footer-note {
+  margin: 18px 0 4px;
+  font-family: var(--v2-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--v2-olive);
+}
+
+.v2-footer-sub {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+
+/* Floating Bottom Pill Dock */
+.v2-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 860;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(251, 249, 244, 0.92);
+  border: 1px solid rgba(111, 130, 106, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(47, 61, 45, 0.16);
+}
+
+.v2-dock button {
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--v2-olive);
+  white-space: nowrap;
+}
+
+.v2-dock .v2-dock-primary {
+  background: var(--v2-sage);
+  color: #ffffff;
+}
