@@ -6,6 +6,11 @@
 window.WEDDING_DATA = {
   siteUrl: "https://invite.daehun.app",
 
+  bgm: {
+    youtubeId: "1lYb9nLO_FY",
+    title: "eill - フィナーレ。"
+  },
+
   groom: {
     lastName: "이",
     firstName: "대훈",

@@ -310,6 +310,19 @@ a {
   opacity: 0.7;
 }
 
+/* Hidden YouTube Audio Host (video invisible, stays mounted for mobile audio) */
+.bgm-yt-host {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.001;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
 /* Scroll Reveal — never hides above-the-fold, disabled on capture or reduced motion */
 [data-reveal] {
   opacity: 1;

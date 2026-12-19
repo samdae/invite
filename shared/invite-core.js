@@ -60,7 +60,134 @@
     cb();
   }
 
-  /* Subtle ambient music-box synthesizer via Web Audio API */
+  /* Hidden YouTube Audio Player (video invisible, audio only) with Web Audio fallback */
+  function createYouTubeBgmPlayer(videoId, onStateChange) {
+    const fallback = createBgmPlayer();
+    let player = null;
+    let ready = false;
+    let playing = false;
+    let wantPlay = false;
+    let failed = false;
+
+    const host = document.createElement("div");
+    host.className = "bgm-yt-host";
+    host.setAttribute("aria-hidden", "true");
+    const target = document.createElement("div");
+    target.id = "core-yt-bgm-player";
+    host.appendChild(target);
+    document.body.appendChild(host);
+
+    function mountPlayer() {
+      if (player || !window.YT || !window.YT.Player) return;
+      const playerVars = {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        iv_load_policy: 3,
+        loop: 1,
+        modestbranding: 1,
+        playsinline: 1,
+        playlist: videoId,
+        rel: 0
+      };
+      if (/^https?:/.test(window.location.protocol)) {
+        playerVars.origin = window.location.origin;
+      }
+      player = new window.YT.Player(target, {
+        width: "2",
+        height: "2",
+        videoId: videoId,
+        playerVars: playerVars,
+        events: {
+          onReady: () => {
+            ready = true;
+            try {
+              player.setVolume(75);
+              if (wantPlay) {
+                player.unMute();
+                player.playVideo();
+              }
+            } catch (_e) {
+              // ignore
+            }
+          },
+          onStateChange: (ev) => {
+            if (ev.data === 1) {
+              playing = true;
+              if (onStateChange) onStateChange(true);
+            } else if (ev.data === 2) {
+              playing = false;
+              if (onStateChange) onStateChange(false);
+            } else if (ev.data === 0) {
+              try {
+                player.seekTo(0);
+                player.playVideo();
+              } catch (_e) {
+                // ignore
+              }
+            }
+          },
+          onError: () => {
+            failed = true;
+            playing = false;
+            if (onStateChange) onStateChange(false);
+          }
+        }
+      });
+    }
+
+    if (window.YT && window.YT.Player) {
+      mountPlayer();
+    } else {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prevReady === "function") prevReady();
+        mountPlayer();
+      };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        tag.onerror = () => { failed = true; };
+        document.head.appendChild(tag);
+      }
+    }
+
+    return {
+      isPlaying: () => (failed ? fallback.isPlaying() : playing),
+      toggle: () => {
+        if (failed) {
+          const on = fallback.toggle();
+          if (onStateChange) onStateChange(on);
+          return on;
+        }
+        if (playing) {
+          wantPlay = false;
+          playing = false;
+          if (ready && player && typeof player.pauseVideo === "function") {
+            player.pauseVideo();
+          }
+          if (onStateChange) onStateChange(false);
+          return false;
+        }
+        wantPlay = true;
+        playing = true;
+        if (ready && player && typeof player.playVideo === "function") {
+          try {
+            player.unMute();
+            player.playVideo();
+          } catch (_e) {
+            // ignore
+          }
+        }
+        if (onStateChange) onStateChange(true);
+        return true;
+      }
+    };
+  }
+
+  /* Subtle ambient music-box synthesizer via Web Audio API (fallback) */
   function createBgmPlayer() {
     let ctx = null;
     let timer = null;
@@ -284,8 +411,8 @@
       document.body.appendChild(sw);
     }
 
-    /* 3. BGM Toggle Button */
-    const bgm = createBgmPlayer();
+    /* 3. BGM Toggle Button (YouTube audio-only if configured, else Web Audio fallback) */
+    const bgmCfg = data.bgm || {};
     const bgmBtn = document.createElement("button");
     bgmBtn.type = "button";
     bgmBtn.className = "bgm-toggle";
@@ -295,11 +422,19 @@
       <span class="bgm-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="bgm-mute-slash" aria-hidden="true"></span>
     `;
+    const syncBgmBtn = (on) => {
+      bgmBtn.classList.toggle("is-playing", !!on);
+      bgmBtn.setAttribute("aria-pressed", String(!!on));
+    };
+    const bgm = bgmCfg.youtubeId
+      ? createYouTubeBgmPlayer(bgmCfg.youtubeId, syncBgmBtn)
+      : createBgmPlayer();
+
     bgmBtn.addEventListener("click", () => {
       const on = bgm.toggle();
-      bgmBtn.classList.toggle("is-playing", on);
-      bgmBtn.setAttribute("aria-pressed", String(on));
-      showToast(on ? "배경음악이 재생됩니다" : "배경음악을 일시정지했습니다");
+      syncBgmBtn(on);
+      const label = bgmCfg.title ? `BGM 재생 · ${bgmCfg.title}` : "배경음악이 재생됩니다";
+      showToast(on ? label : "배경음악을 일시정지했습니다");
     });
     document.body.appendChild(bgmBtn);
 
