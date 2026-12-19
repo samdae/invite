@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>이대훈 ♥ 이세형 — Messenger Invite (V20)</title>
+  <meta name="description" content="2027년 5월 15일 토요일 오후 2시 30분 · 아뜰리에 드 성수 3F 가든홀">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="이대훈 · 이세형 결혼식에 초대합니다">
+  <meta property="og:description" content="2027. 05. 15 (토) 오후 2시 30분 · 아뜰리에 드 성수">
+  <meta property="og:url" content="https://samdae.github.io/invite/v20/">
+  <meta property="og:image" content="https://samdae.github.io/invite/assets/images/og-cover.jpg">
+  <meta name="theme-color" content="#EEF3F0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../shared/invite-core.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="invite-canvas">
+    <main class="invite-shell v20-shell">
+
+      <!-- Chat Room Header -->
+      <header class="v20-header">
+        <div class="v20-avatar">
+          <img class="img-portrait" src="../assets/images/hero-botanical.jpg" alt="이대훈 ♥ 이세형">
+        </div>
+        <div class="v20-room-info">
+          <h1>이대훈 ♥ 이세형</h1>
+          <p class="tabular"><i aria-hidden="true"></i> 2027.05.15 · <b data-cd-badge>D-DAY</b></p>
+        </div>
+      </header>
+
+      <!-- Chat Feed -->
+      <section class="v20-feed" aria-label="초대 대화">
+        <div class="v20-date-chip">2027년 5월 15일 토요일 초대장</div>
+
+        <!-- Incoming text bubble -->
+        <div class="v20-msg is-in">
+          <span class="v20-sender">대훈 · 세형</span>
+          <div class="v20-bubble">안녕하세요! 저희 두 사람이 오는 <b>5월 15일(토) 오후 2시 30분</b>에 결혼합니다.</div>
+        </div>
+
+        <!-- Photo card bubble -->
+        <div class="v20-msg is-in">
+          <div class="v20-photo-grid">
+            <button type="button" data-gallery-open="0"><img class="img-portrait" src="../assets/images/hero-editorial.jpg" alt="웨딩 사진 1"></button>
+            <button type="button" data-gallery-open="1"><img class="img-portrait" src="../assets/images/hero-botanical.jpg" alt="웨딩 사진 2"></button>
+            <button type="button" data-gallery-open="2"><img class="img-portrait" src="../assets/images/hero-film.jpg" alt="웨딩 사진 3"></button>
+            <button type="button" data-gallery-open="7"><img class="img-portrait" src="../assets/images/hero-evening.jpg" alt="웨딩 사진 4"></button>
+          </div>
+          <span class="v20-time">사진을 누르면 8장 전체 보기</span>
+        </div>
+
+        <!-- Outgoing reader bubble -->
+        <div class="v20-msg is-out">
+          <div class="v20-bubble">와 축하해요! 식장은 어디예요? 지도도 볼 수 있나요?</div>
+        </div>
+
+        <!-- Rich Venue & Map Card Bubble -->
+        <div class="v20-msg is-in">
+          <span class="v20-sender">대훈 · 세형</span>
+          <div class="v20-map-bubble">
+            <div class="v20-mb-head">
+              <strong>📍 아뜰리에 드 성수 · 3F 가든홀</strong>
+              <button type="button" data-copy-address>복사</button>
+            </div>
+            <p class="v20-mb-addr">서울특별시 성동구 연무장길 74</p>
+            <div class="v20-map" data-venue-map></div>
+            <div class="map-nav-row v20-map-nav">
+              <a class="map-nav-btn" data-map-link="naver"><span class="map-dot" style="background:#03C75A"></span>네이버</a>
+              <a class="map-nav-btn" data-map-link="kakao"><span class="map-dot" style="background:#FEE500"></span>카카오맵</a>
+              <a class="map-nav-btn" data-map-link="google"><span class="map-dot" style="background:#4285F4"></span>구글</a>
+            </div>
+            <p class="v20-mb-transit">서울숲역 5번 출구 6분 · 성수역 10분 간격 셔틀 · 지하주차장 2시간 무료</p>
+          </div>
+        </div>
+
+        <!-- Compact Calendar & Parents Bubble -->
+        <div class="v20-msg is-in">
+          <div class="v20-card-bubble">
+            <div class="v20-cal" data-calendar></div>
+            <p class="v20-cd" data-cd-sentence></p>
+            <div class="v20-parents">
+              <div><small>이성호 · 김정숙의 장남</small><strong>이대훈</strong></div>
+              <div><small>이준영 · 최은지의 차녀</small><strong>이세형</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Bubble -->
+        <div class="v20-msg is-in" id="v20-accounts-anchor">
+          <span class="v20-sender">마음 전하실 곳</span>
+          <div class="v20-card-bubble">
+            <div class="v20-acc" data-accounts></div>
+            <div class="rsvp-status" data-rsvp-status></div>
+          </div>
+        </div>
+
+        <!-- Guestbook Preview -->
+        <div class="v20-msg is-in">
+          <span class="v20-sender">축하 메시지</span>
+          <div class="v20-card-bubble v20-gb" data-guestbook-list></div>
+        </div>
+      </section>
+
+      <!-- Bottom Quick-Reply Chips -->
+      <nav class="v20-quickbar" aria-label="빠른 답장">
+        <button type="button" class="v20-chip-main" data-open-rsvp>참석 여부</button>
+        <a href="#v20-accounts-anchor" class="v20-chip">계좌번호</a>
+        <button type="button" class="v20-chip" data-open-contact>연락하기</button>
+        <button type="button" class="v20-chip" data-open-gb>방명록</button>
+        <button type="button" class="v20-chip" data-share-link>공유</button>
+      </nav>
+
+    </main>
+  </div>
+
+  <script src="../shared/wedding-data.js"></script>
+  <script src="../shared/invite-core.js"></script>
+  <script>
+    InviteCore.init({
+      version: "v20",
+      mapPalette: {
+        bg: "#E9F0EC",
+        road: "#FFFFFF",
+        roadSub: "rgba(46,94,78,0.14)",
+        park: "rgba(46,94,78,0.18)",
+        ink: "#1D2A25",
+        accent: "#2E5E4E",
+        pinInk: "#FFFFFF"
+      }
+    });
+  </script>
+</body>
+</html>

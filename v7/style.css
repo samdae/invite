@@ -1,0 +1,351 @@
+/* V7 — Horizontal Card Deck (Buttercream & Cobalt Ink) */
+:root {
+  --v7-bg: #fbf8ee;
+  --v7-ink: #1d3557;
+  --v7-sub: #457b9d;
+  --v7-sand: #e6d9b8;
+  --v7-muted: #5f6f82;
+  --v7-border: rgba(29, 53, 87, 0.14);
+
+  --core-bg: var(--v7-bg);
+  --core-surface: #ffffff;
+  --core-ink: var(--v7-ink);
+  --core-muted: var(--v7-muted);
+  --core-accent: var(--v7-ink);
+  --core-accent-ink: #fbf8ee;
+  --core-border: var(--v7-border);
+  --core-sheet-bg: #fbf8ee;
+  --core-sheet-ink: #1d3557;
+  --core-input-bg: #ffffff;
+  --core-pill-bg: rgba(251, 248, 238, 0.92);
+  --core-pill-ink: #1d3557;
+  --core-pill-border: rgba(29, 53, 87, 0.22);
+  --core-pill-active-bg: #1d3557;
+  --core-pill-active-ink: #fbf8ee;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.invite-canvas {
+  background: #eae4d2;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.v7-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  background: var(--v7-bg);
+  padding-top: 52px;
+}
+
+.v7-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 6px 20px 10px;
+}
+
+.v7-eyebrow {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--v7-sub);
+}
+
+.v7-brand {
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.v7-counter {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--v7-ink);
+  background: var(--v7-sand);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Horizontal swipe track */
+.v7-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding: 4px 20px 12px;
+  scrollbar-width: none;
+}
+
+.v7-track::-webkit-scrollbar {
+  display: none;
+}
+
+.v7-card {
+  flex: 0 0 calc(100% - 14px);
+  scroll-snap-align: center;
+  background: #ffffff;
+  border: 1px solid var(--v7-border);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 28px rgba(29, 53, 87, 0.08);
+}
+
+.v7-card-img {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #e9e4d7;
+}
+
+.v7-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.v7-pill-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(29, 53, 87, 0.9);
+  color: #fbf8ee;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.v7-card-body {
+  padding: 16px 18px 18px;
+}
+
+.v7-card-pad {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.v7-card-pad::-webkit-scrollbar {
+  display: none;
+}
+
+.v7-tag {
+  margin: 0 0 5px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--v7-sub);
+}
+
+.v7-card h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.v7-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--v7-muted);
+}
+
+.v7-quick-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.v7-btn-main,
+.v7-btn-sub {
+  height: 38px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.v7-btn-main {
+  background: var(--v7-ink);
+  color: #fbf8ee;
+}
+
+.v7-btn-sub {
+  border: 1px solid var(--v7-border);
+  background: var(--v7-bg);
+  color: var(--v7-ink);
+}
+
+.v7-full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Calendar */
+.v7-cal {
+  background: var(--v7-bg);
+  border-radius: 14px;
+  padding: 10px 8px;
+}
+
+.v7-cal .cal-cell {
+  font-size: 12.5px;
+  aspect-ratio: 1 / 0.85;
+}
+
+.v7-cal .cal-cell.is-sun {
+  color: #c14953;
+}
+
+.v7-cal .cal-cell.is-wedding-day span {
+  background: var(--v7-ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.v7-cd-msg {
+  margin: 12px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--v7-muted);
+}
+
+.v7-cd-msg strong {
+  color: var(--v7-ink);
+}
+
+.v7-parents {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(29, 53, 87, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.v7-parents span {
+  color: var(--v7-sub);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.v7-parents b {
+  margin-left: 4px;
+}
+
+/* Gallery */
+.v7-gal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.v7-gal-grid .gal-card {
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ece8dc;
+}
+
+/* Map */
+.v7-map {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--v7-border);
+  margin-bottom: 10px;
+}
+
+.v7-map-nav .map-nav-btn {
+  background: var(--v7-bg);
+  border-color: var(--v7-border);
+}
+
+.v7-info-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--v7-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.v7-info-box p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #364962;
+}
+
+.v7-info-box b {
+  color: var(--v7-ink);
+  margin-right: 5px;
+}
+
+/* Accounts & Guestbook */
+.v7-acc .acc-group {
+  border: 1px solid var(--v7-border);
+  border-radius: 10px;
+  background: var(--v7-bg);
+}
+
+.v7-gb {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v7-gb .gb-item {
+  background: var(--v7-bg);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+/* Bottom Tab Strip */
+.v7-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px 14px 14px;
+  background: var(--v7-bg);
+}
+
+.v7-tabs button {
+  height: 36px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v7-muted);
+  transition: all 0.2s ease;
+}
+
+.v7-tabs button.is-active {
+  background: var(--v7-ink);
+  color: #fbf8ee;
+}

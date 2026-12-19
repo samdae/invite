@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>invite.daehun.app — 모바일 청첩장 시안 모음 (V1–V5)</title>
-  <meta name="description" content="이대훈 · 이세형 모바일 청첩장 디자인 시안 5종 비교 및 미리보기 허브">
+  <title>이대훈 · 이세형 모바일 청첩장 템플릿 20종 (V1–V20)</title>
+  <meta name="description" content="슬라이드, 스토리, 카드스택, 벤토, 탭앱, 아코디언, 항공권, LP, 신문, 메신저 등 20가지 모바일 청첩장 템플릿 비교 허브">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="이대훈 · 이세형 모바일 청첩장 시안 모음">
-  <meta property="og:description" content="Atelier Editorial, Jardin Botanique, Portra 35mm, Seowon Hanji, Nocturne Champagne 5가지 시안을 바로 비교해 보세요.">
+  <meta property="og:title" content="이대훈 · 이세형 모바일 청첩장 템플릿 20종">
+  <meta property="og:description" content="스크롤을 줄인 슬라이드·앱·컨셉형 포함 총 20가지 템플릿을 바로 비교하고 테스트해 보세요.">
   <meta property="og:url" content="https://samdae.github.io/invite/">
   <meta property="og:image" content="https://samdae.github.io/invite/assets/images/og-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,26 +21,27 @@
     <header class="hub-header">
       <div class="hub-brand">
         <span class="hub-domain">invite.daehun.app</span>
-        <span class="hub-badge">5 CONCEPTS · STATIC READY</span>
+        <span class="hub-badge">20 TEMPLATES · MAP INCLUDED</span>
       </div>
-      <h1 class="hub-title">모바일 청첩장 <em>시안 모음</em></h1>
+      <h1 class="hub-title">모바일 청첩장 <em>20종 컬렉션</em></h1>
       <p class="hub-desc">
-        서로 다른 무드와 레이아웃의 5가지 모바일 청첩장 시안입니다.<br class="br-desktop">
-        이름·일정·장소·계좌번호는 <code>shared/wedding-data.js</code> 파일 한 곳만 수정하면 모든 시안에 일괄 반영됩니다.
+        세로/가로 슬라이드, 인스타 스토리, 3D 카드 스택, 벤토 그리드, 탭 앱, 아코디언, 보딩패스, LP, 신문, 메신저까지 —<br class="br-desktop">
+        <strong>이대훈 · 이세형</strong> 20개 시안 모두 <strong>예식장 위치·약도·길찾기 지도</strong>가 포함되어 있습니다.
       </p>
+      <div class="hub-filters" id="hub-filters" role="tablist" aria-label="템플릿 유형 필터"></div>
     </header>
 
     <main class="hub-main">
       <!-- Left: Prototype Selector Cards -->
-      <section class="hub-list" id="hub-cards" aria-label="청첩장 시안 목록"></section>
+      <section class="hub-list" id="hub-cards" aria-label="청첩장 템플릿 목록"></section>
 
       <!-- Right: Desktop Live Mobile Preview Frame -->
       <aside class="hub-preview" aria-label="모바일 실시간 미리보기">
         <div class="preview-toolbar">
-          <div class="preview-url" id="preview-url">invite.daehun.app/v1/</div>
+          <div class="preview-url" id="preview-url">samdae.github.io/invite/v6/</div>
           <div class="preview-actions">
             <button type="button" class="tool-btn" id="preview-copy">주소 복사</button>
-            <a class="tool-btn tool-btn-primary" id="preview-open" href="./v1/" target="_blank" rel="noopener noreferrer">새 탭 열기 ↗</a>
+            <a class="tool-btn tool-btn-primary" id="preview-open" href="./v6/" target="_blank" rel="noopener noreferrer">새 탭 열기 ↗</a>
           </div>
         </div>
 
@@ -50,21 +51,21 @@
             <iframe
               id="preview-iframe"
               title="모바일 청첩장 실시간 미리보기"
-              src="./v1/?clean=1"
+              src="./v6/?clean=1"
               loading="eager"
             ></iframe>
           </div>
         </div>
-        <p class="preview-hint">미리보기 화면 안에서 스크롤 및 모든 인터랙션(달력·라이트박스·계좌 복사·방명록·RSVP)을 직접 테스트할 수 있습니다.</p>
+        <p class="preview-hint">미리보기 화면 안에서 슬라이드 스와이프, 탭 전환, 지도 길찾기, 계좌 복사, 방명록, RSVP를 바로 테스트할 수 있습니다.</p>
       </aside>
     </main>
 
     <footer class="hub-footer">
       <div>
-        <strong>빠른 커스터마이징</strong> · <code>shared/wedding-data.js</code> 수정 → <code>assets/images/</code> 사진 교체 → 배포
+        <strong>공통 정보 수정</strong> · <code>shared/wedding-data.js</code> 파일 하나로 20개 시안 공통 데이터 관리
       </div>
       <div>
-        외부 공유 시 주소 끝에 <code>?clean=1</code>을 붙이면 상단 시안 전환 바가 숨겨집니다.
+        외부 공유 시 URL 끝에 <code>?clean=1</code>을 붙이면 상단 시안 전환 바가 숨겨집니다.
       </div>
     </footer>
   </div>

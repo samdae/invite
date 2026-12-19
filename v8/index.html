@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>이대훈 ♥ 이세형 — Story Viewer (V8)</title>
+  <meta name="description" content="2027년 5월 15일 토요일 오후 2시 30분 · 아뜰리에 드 성수 3F 가든홀">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="이대훈 · 이세형 결혼식에 초대합니다">
+  <meta property="og:description" content="2027. 05. 15 (토) 오후 2시 30분 · 아뜰리에 드 성수">
+  <meta property="og:url" content="https://samdae.github.io/invite/v8/">
+  <meta property="og:image" content="https://samdae.github.io/invite/assets/images/og-cover.jpg">
+  <meta name="theme-color" content="#141517">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../shared/invite-core.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="invite-canvas">
+    <main class="invite-shell v8-shell" id="v8-root">
+
+      <!-- Story Progress Header -->
+      <div class="v8-chrome">
+        <div class="v8-bars" aria-hidden="true">
+          <span data-story-bar><i></i></span>
+          <span data-story-bar><i></i></span>
+          <span data-story-bar><i></i></span>
+          <span data-story-bar><i></i></span>
+          <span data-story-bar><i></i></span>
+        </div>
+        <div class="v8-profile">
+          <img class="img-portrait" src="../assets/images/hero-evening.jpg" alt="프로필">
+          <div>
+            <strong>@daehun.sehyung</strong>
+            <span class="tabular">2027.05.15 · <b data-cd-badge>D-DAY</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Stage (tap left/right or swipe) -->
+      <div class="v8-stage" data-story-stage>
+        <!-- Story 1: Cover -->
+        <section class="v8-slide is-active" data-story-slide>
+          <img class="v8-full-img img-portrait" src="../assets/images/hero-evening.jpg" alt="이대훈과 이세형">
+          <div class="v8-scrim"></div>
+          <div class="v8-overlay-bottom">
+            <p class="v8-kicker">WEDDING STORY · 01/05</p>
+            <h1>이대훈 ♥ 이세형</h1>
+            <p class="v8-lead tabular">2027년 5월 15일 토요일 오후 2시 30분<br>아뜰리에 드 성수 3F 가든홀</p>
+            <p class="v8-tap-hint">화면을 좌·우로 탭하거나 스와이프하세요 ›</p>
+          </div>
+        </section>
+
+        <!-- Story 2: Greeting -->
+        <section class="v8-slide v8-panel" data-story-slide>
+          <div class="v8-card">
+            <p class="v8-kicker">02 · INVITATION</p>
+            <h2>소중한 분들을 초대합니다</h2>
+            <p class="v8-prose">
+              계절이 가장 따뜻해지는 5월의 오후,<br>
+              오래 곁을 지켜 온 두 사람이<br>
+              같은 이름으로 새로운 계절을 시작합니다.<br><br>
+              귀한 걸음으로 함께해 주시면<br>
+              큰 기쁨이 되겠습니다.
+            </p>
+            <div class="v8-parents">
+              <div><small>이성호 · 김정숙의 장남</small><strong>이대훈</strong></div>
+              <div><small>이준영 · 최은지의 차녀</small><strong>이세형</strong></div>
+            </div>
+            <div class="v8-cal" data-calendar></div>
+            <button type="button" class="v8-ghost-btn" data-open-contact>연락처 열기</button>
+          </div>
+        </section>
+
+        <!-- Story 3: Photos -->
+        <section class="v8-slide v8-panel" data-story-slide>
+          <div class="v8-card">
+            <p class="v8-kicker">03 · MOMENTS</p>
+            <h2>8장의 웨딩 스냅</h2>
+            <div class="v8-gal" data-gallery-list="grid"></div>
+            <p class="v8-note">사진을 누르면 전체화면으로 감상할 수 있습니다</p>
+          </div>
+        </section>
+
+        <!-- Story 4: Location & Map -->
+        <section class="v8-slide v8-panel" data-story-slide>
+          <div class="v8-card">
+            <p class="v8-kicker">04 · LOCATION &amp; MAP</p>
+            <h2>아뜰리에 드 성수</h2>
+            <p class="v8-addr">3F 가든홀 · 서울특별시 성동구 연무장길 74</p>
+            <div class="v8-map" data-venue-map></div>
+            <div class="map-nav-row v8-map-nav">
+              <a class="map-nav-btn" data-map-link="naver"><span class="map-dot" style="background:#03C75A"></span>네이버 지도</a>
+              <a class="map-nav-btn" data-map-link="kakao"><span class="map-dot" style="background:#FEE500"></span>카카오맵</a>
+              <a class="map-nav-btn" data-map-link="google"><span class="map-dot" style="background:#4285F4"></span>구글 지도</a>
+            </div>
+            <div class="v8-transit">
+              <p><b>지하철</b> 서울숲역 5번 출구 6분 · 성수역 4번 출구 9분</p>
+              <p><b>셔틀</b> 성수역 4번 출구 앞 10분 간격 운행</p>
+              <p><b>주차</b> 건물 내 지하주차장 2시간 무료</p>
+            </div>
+            <button type="button" class="v8-sand-btn" data-copy-address>주소 복사하기</button>
+          </div>
+        </section>
+
+        <!-- Story 5: Accounts, Guestbook & RSVP -->
+        <section class="v8-slide v8-panel" data-story-slide>
+          <div class="v8-card v8-scroll">
+            <p class="v8-kicker">05 · GIFT &amp; RSVP</p>
+            <h2>마음 전하실 곳</h2>
+            <div class="v8-acc" data-accounts></div>
+            <div class="v8-row-2">
+              <button type="button" class="v8-sand-btn" data-open-rsvp>참석 여부</button>
+              <button type="button" class="v8-ghost-btn" data-open-gb>방명록 쓰기</button>
+            </div>
+            <div class="rsvp-status" data-rsvp-status></div>
+            <div class="v8-gb" data-guestbook-list></div>
+            <div class="v8-row-2" style="margin-top:10px">
+              <button type="button" class="v8-ghost-btn" data-share-link>공유하기</button>
+              <button type="button" class="v8-ghost-btn" data-copy-link>링크 복사</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Quick Jump Pills -->
+      <nav class="v8-bottom-nav" aria-label="스토리 바로가기">
+        <button type="button" class="is-active" data-story-jump="0">표지</button>
+        <button type="button" data-story-jump="1">초대</button>
+        <button type="button" data-story-jump="2">사진</button>
+        <button type="button" data-story-jump="3">지도</button>
+        <button type="button" data-story-jump="4">마음</button>
+      </nav>
+
+    </main>
+  </div>
+
+  <script src="../shared/wedding-data.js"></script>
+  <script src="../shared/invite-core.js"></script>
+  <script src="../shared/invite-templates.js"></script>
+  <script>
+    InviteCore.init({
+      version: "v8",
+      galleryMode: "grid",
+      mapPalette: {
+        bg: "#23252A",
+        road: "#333740",
+        roadSub: "rgba(229,210,184,0.2)",
+        park: "rgba(229,210,184,0.12)",
+        ink: "#F4F2EE",
+        accent: "#E5D2B8",
+        pinInk: "#141517"
+      }
+    });
+    InviteTemplates.initStoryDeck(document.getElementById("v8-root"));
+  </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+/* V20 — Messenger Chat Invite (Soft Mint-Ivory & Deep Pine) */
+:root {
+  --v20-bg: #eef3f0;
+  --v20-pine: #2e5e4e;
+  --v20-ink: #1d2a25;
+  --v20-muted: #62756e;
+  --v20-line: rgba(29, 42, 37, 0.1);
+
+  --core-bg: var(--v20-bg);
+  --core-surface: #ffffff;
+  --core-ink: var(--v20-ink);
+  --core-muted: var(--v20-muted);
+  --core-accent: var(--v20-pine);
+  --core-accent-ink: #ffffff;
+  --core-border: var(--v20-line);
+  --core-sheet-bg: #ffffff;
+  --core-sheet-ink: #1d2a25;
+  --core-input-bg: #eef3f0;
+  --core-pill-bg: rgba(255, 255, 255, 0.92);
+  --core-pill-ink: #1d2a25;
+  --core-pill-border: rgba(46, 94, 78, 0.22);
+  --core-pill-active-bg: #2e5e4e;
+  --core-pill-active-ink: #ffffff;
+}
+
+.invite-canvas {
+  background: #dde6e1;
+}
+
+.v20-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--v20-bg);
+  padding-top: 50px;
+  padding-bottom: 68px;
+}
+
+.v20-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--v20-line);
+}
+
+.v20-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--v20-pine);
+  flex-shrink: 0;
+}
+
+.v20-room-info h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.v20-room-info p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--v20-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.v20-room-info i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2f9e66;
+}
+
+.v20-room-info b {
+  color: var(--v20-pine);
+}
+
+/* Chat Feed */
+.v20-feed {
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v20-date-chip {
+  align-self: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v20-muted);
+  background: rgba(29, 42, 37, 0.08);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.v20-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 90%;
+}
+
+.v20-msg.is-in {
+  align-self: flex-start;
+}
+
+.v20-msg.is-out {
+  align-self: flex-end;
+}
+
+.v20-sender {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v20-muted);
+  margin: 0 0 4px 4px;
+}
+
+.v20-bubble {
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  box-shadow: 0 2px 8px rgba(29, 42, 37, 0.05);
+}
+
+.v20-msg.is-in .v20-bubble {
+  background: #ffffff;
+  color: var(--v20-ink);
+  border-top-left-radius: 4px;
+}
+
+.v20-msg.is-out .v20-bubble {
+  background: var(--v20-pine);
+  color: #ffffff;
+  border-top-right-radius: 4px;
+}
+
+.v20-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 248px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  padding: 4px;
+  box-shadow: 0 2px 10px rgba(29, 42, 37, 0.06);
+}
+
+.v20-photo-grid button {
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.v20-time {
+  font-size: 10.5px;
+  color: var(--v20-muted);
+  margin: 4px 0 0 4px;
+}
+
+.v20-map-bubble,
+.v20-card-bubble {
+  width: min(330px, calc(100vw - 44px));
+  background: #ffffff;
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  padding: 12px;
+  box-shadow: 0 3px 12px rgba(29, 42, 37, 0.07);
+}
+
+.v20-mb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.v20-mb-head button {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v20-pine);
+  background: var(--v20-bg);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.v20-mb-addr {
+  margin: 3px 0 8px;
+  font-size: 12px;
+  color: var(--v20-muted);
+}
+
+.v20-map {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--v20-line);
+  margin-bottom: 8px;
+}
+
+.v20-map-nav .map-nav-btn {
+  background: var(--v20-bg);
+  border: 0;
+  font-weight: 600;
+}
+
+.v20-mb-transit {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--v20-muted);
+}
+
+.v20-cal .cal-cell {
+  font-size: 12px;
+  aspect-ratio: 1 / 0.78;
+}
+
+.v20-cal .cal-cell.is-sun {
+  color: #b44a3c;
+}
+
+.v20-cal .cal-cell.is-wedding-day span {
+  background: var(--v20-pine);
+  color: #fff;
+  font-weight: 700;
+}
+
+.v20-cd {
+  margin: 8px 0 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--v20-muted);
+}
+
+.v20-cd strong {
+  color: var(--v20-pine);
+}
+
+.v20-parents {
+  padding-top: 8px;
+  border-top: 1px solid var(--v20-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.v20-parents div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.v20-parents small {
+  color: var(--v20-muted);
+}
+
+.v20-acc .acc-group {
+  background: var(--v20-bg);
+  border-radius: 10px;
+  border: 0;
+}
+
+.v20-gb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v20-gb .gb-item {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--v20-line);
+}
+
+.v20-gb .gb-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Fixed Bottom Quick-Reply Chips */
+.v20-quickbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--v20-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+  z-index: 840;
+}
+
+.v20-quickbar::-webkit-scrollbar {
+  display: none;
+}
+
+.v20-chip-main,
+.v20-chip {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.v20-chip-main {
+  background: var(--v20-pine);
+  color: #fff;
+}
+
+.v20-chip {
+  background: var(--v20-bg);
+  color: var(--v20-ink);
+  border: 1px solid var(--v20-line);
+}

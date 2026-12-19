@@ -1,0 +1,371 @@
+/* V15 — Split Sticky Photo + Sheet (Midnight Navy & Sand Gold) */
+:root {
+  --v15-bg: #f6f3ec;
+  --v15-navy: #1b2845;
+  --v15-gold: #c7a97a;
+  --v15-muted: #6e7280;
+  --v15-line: rgba(27, 40, 69, 0.12);
+
+  --core-bg: var(--v15-bg);
+  --core-surface: #ffffff;
+  --core-ink: var(--v15-navy);
+  --core-muted: var(--v15-muted);
+  --core-accent: var(--v15-navy);
+  --core-accent-ink: #ffffff;
+  --core-border: var(--v15-line);
+  --core-sheet-bg: #ffffff;
+  --core-sheet-ink: #1b2845;
+  --core-input-bg: #f6f3ec;
+  --core-pill-bg: rgba(27, 40, 69, 0.78);
+  --core-pill-ink: #ffffff;
+  --core-pill-border: rgba(255, 255, 255, 0.24);
+  --core-pill-active-bg: #c7a97a;
+  --core-pill-active-ink: #1b2845;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.invite-canvas {
+  background: #141c2f;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.v15-shell {
+  height: 100vh;
+  height: 100svh;
+  background: var(--v15-navy);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top 42% swipeable photo */
+.v15-top-gallery {
+  position: relative;
+  height: 43%;
+  flex-shrink: 0;
+  background: #141c2f;
+}
+
+.v15-photo-track {
+  height: 100%;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.v15-photo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.v15-photo-track button {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+.v15-photo-track img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.v15-photo-badge {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font-size: 10.5px;
+  color: #fff;
+}
+
+.v15-photo-badge span:first-child {
+  background: rgba(27, 40, 69, 0.85);
+  color: var(--v15-gold);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.v15-photo-badge span:last-child {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+/* Elevated bottom sheet */
+.v15-sheet {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: -18px;
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 0;
+  overflow: hidden;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.v15-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.v15-sheet-head h1 {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.v15-sheet-head p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--v15-muted);
+}
+
+.v15-call-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--v15-bg);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--v15-navy);
+  flex-shrink: 0;
+}
+
+.v15-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--v15-bg);
+  margin-bottom: 12px;
+}
+
+.v15-tabs button {
+  height: 32px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v15-muted);
+}
+
+.v15-tabs button.is-active {
+  background: var(--v15-navy);
+  color: #fff;
+}
+
+.v15-panels {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  scrollbar-width: none;
+}
+
+.v15-panels::-webkit-scrollbar {
+  display: none;
+}
+
+.v15-panel {
+  display: none;
+}
+
+.v15-panel.is-active {
+  display: block;
+}
+
+.v15-prose {
+  margin: 4px 0 14px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #343d52;
+  text-align: center;
+}
+
+.v15-lineage {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--v15-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.v15-lineage div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.v15-lineage small {
+  color: var(--v15-muted);
+}
+
+.v15-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.v15-solid,
+.v15-out {
+  height: 38px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.v15-solid {
+  background: var(--v15-navy);
+  color: #fff;
+}
+
+.v15-out {
+  background: var(--v15-bg);
+  color: var(--v15-navy);
+}
+
+.v15-map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.v15-map-head button {
+  font-size: 11px;
+  color: var(--v15-navy);
+  text-decoration: underline;
+}
+
+.v15-addr {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--v15-muted);
+}
+
+.v15-map {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--v15-line);
+  margin-bottom: 8px;
+}
+
+.v15-map-nav .map-nav-btn {
+  background: var(--v15-bg);
+  border: 0;
+}
+
+.v15-transit {
+  margin-top: 10px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #3d475e;
+}
+
+.v15-transit p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.v15-transit b {
+  color: var(--v15-navy);
+  margin-right: 4px;
+}
+
+.v15-cal {
+  background: var(--v15-bg);
+  border-radius: 12px;
+  padding: 8px 6px;
+}
+
+.v15-cal .cal-cell {
+  font-size: 12px;
+  aspect-ratio: 1 / 0.8;
+}
+
+.v15-cal .cal-cell.is-sun {
+  color: #b44a3c;
+}
+
+.v15-cal .cal-cell.is-wedding-day span {
+  background: var(--v15-navy);
+  color: var(--v15-gold);
+  font-weight: 700;
+}
+
+.v15-cd {
+  margin: 10px 0 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--v15-muted);
+}
+
+.v15-cd strong {
+  color: var(--v15-navy);
+}
+
+.v15-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.v15-cd-grid div {
+  background: var(--v15-bg);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.v15-cd-grid strong {
+  display: block;
+  font-size: 18px;
+}
+
+.v15-cd-grid span {
+  font-size: 10px;
+  color: var(--v15-muted);
+}
+
+.v15-acc .acc-group {
+  background: var(--v15-bg);
+  border-radius: 10px;
+  border: 0;
+}
+
+.v15-gb {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v15-gb .gb-item {
+  background: var(--v15-bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+}

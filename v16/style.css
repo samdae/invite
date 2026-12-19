@@ -1,0 +1,290 @@
+/* V16 — Planner Essentials (Sky Mist, Slate Indigo & Soft Teal) */
+:root {
+  --v16-bg: #f4f7fa;
+  --v16-indigo: #273b5b;
+  --v16-teal: #3a7d7c;
+  --v16-muted: #667587;
+  --v16-line: rgba(39, 59, 91, 0.1);
+
+  --core-bg: var(--v16-bg);
+  --core-surface: #ffffff;
+  --core-ink: var(--v16-indigo);
+  --core-muted: var(--v16-muted);
+  --core-accent: var(--v16-indigo);
+  --core-accent-ink: #ffffff;
+  --core-border: var(--v16-line);
+  --core-sheet-bg: #ffffff;
+  --core-sheet-ink: #273b5b;
+  --core-input-bg: #f4f7fa;
+  --core-pill-bg: rgba(255, 255, 255, 0.92);
+  --core-pill-ink: #273b5b;
+  --core-pill-border: rgba(39, 59, 91, 0.18);
+  --core-pill-active-bg: #273b5b;
+  --core-pill-active-ink: #ffffff;
+}
+
+.invite-canvas {
+  background: #e5ebf1;
+}
+
+.v16-shell {
+  padding: 54px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v16-hero {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--v16-indigo);
+  color: #fff;
+}
+
+.v16-avatar {
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.v16-chip {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--v16-teal);
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.v16-hero-text h1 {
+  margin: 0 0 3px;
+  font-size: 20px;
+}
+
+.v16-hero-text p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+.v16-card {
+  background: #ffffff;
+  border: 1px solid var(--v16-line);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.v16-gal-card {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.v16-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.v16-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--v16-teal);
+  margin-bottom: 3px;
+}
+
+.v16-card h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.v16-copy-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--v16-bg);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v16-indigo);
+}
+
+.v16-addr {
+  margin: 4px 0 10px;
+  font-size: 12.5px;
+  color: var(--v16-muted);
+}
+
+.v16-map {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--v16-line);
+  margin-bottom: 8px;
+}
+
+.v16-map-nav .map-nav-btn {
+  background: var(--v16-bg);
+  border: 0;
+  font-weight: 600;
+}
+
+.v16-transit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.v16-transit-grid div {
+  background: var(--v16-bg);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.v16-transit-grid b {
+  display: block;
+  color: var(--v16-indigo);
+  margin-bottom: 2px;
+}
+
+.v16-transit-grid span {
+  color: var(--v16-muted);
+}
+
+.v16-teal-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(58, 125, 124, 0.14);
+  color: var(--v16-teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.v16-teal-pill::after {
+  content: "일 남음";
+  font-size: 10px;
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+.v16-cal {
+  margin-top: 10px;
+}
+
+.v16-cal .cal-cell {
+  font-size: 12px;
+  aspect-ratio: 1 / 0.78;
+}
+
+.v16-cal .cal-cell.is-sun {
+  color: #b44a3c;
+}
+
+.v16-cal .cal-cell.is-wedding-day span {
+  background: var(--v16-teal);
+  color: #fff;
+  font-weight: 700;
+}
+
+.v16-cd {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--v16-muted);
+}
+
+.v16-cd strong {
+  color: var(--v16-indigo);
+}
+
+.v16-link-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v16-indigo);
+  text-decoration: underline;
+}
+
+.v16-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px 2px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.v16-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.v16-strip .gal-slide {
+  flex: 0 0 36%;
+  scroll-snap-align: start;
+}
+
+.v16-strip .gal-slide-img {
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.v16-strip .gal-slide-cap {
+  display: none;
+}
+
+.v16-parents {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--v16-bg);
+  margin: 8px 0 10px;
+  font-size: 12.5px;
+}
+
+.v16-parents div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.v16-parents small {
+  color: var(--v16-muted);
+}
+
+.v16-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.v16-actions-grid button {
+  height: 38px;
+  border-radius: 10px;
+  background: var(--v16-bg);
+  color: var(--v16-indigo);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.v16-actions-grid .v16-primary {
+  background: var(--v16-indigo);
+  color: #fff;
+}
+
+.v16-acc .acc-group {
+  background: var(--v16-bg);
+  border-radius: 10px;
+  border: 0;
+}

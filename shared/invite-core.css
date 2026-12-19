@@ -125,23 +125,23 @@ a {
   object-position: center center;
 }
 
-/* Floating Prototype Switcher (top-left, hidden when ?clean=1) */
+/* Floating Prototype Switcher (top-left, compact for 20 templates, hidden when ?clean=1) */
 .proto-switcher {
   position: fixed;
-  top: 12px;
-  left: 12px;
+  top: 10px;
+  left: 10px;
   z-index: 900;
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 4px;
+  padding: 3px 4px;
   border-radius: 999px;
   background: var(--core-pill-bg);
   color: var(--core-pill-ink);
   border: 1px solid var(--core-pill-border);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -153,47 +153,80 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 8px;
+  min-width: 24px;
+  height: 26px;
+  padding: 0 7px;
   border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease;
   color: inherit;
 }
 
-.proto-switcher a:hover {
-  background: rgba(128, 128, 128, 0.14);
-}
-
-.proto-switcher a.is-active {
-  background: var(--core-pill-active-bg);
-  color: var(--core-pill-active-ink);
+.proto-switcher a:hover,
+.proto-switcher button:hover {
+  background: rgba(128, 128, 128, 0.16);
 }
 
 .proto-switcher .proto-hub {
-  font-weight: 500;
-  opacity: 0.85;
-  padding: 0 9px;
+  font-weight: 600;
+  padding: 0 8px 0 9px;
   border-right: 1px solid var(--core-pill-border);
   border-radius: 999px 0 0 999px;
-  margin-right: 2px;
+  margin-right: 1px;
 }
 
-.proto-switcher.is-collapsed .proto-links {
-  display: none;
-}
-
-.proto-links {
+.proto-switcher .proto-select-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  justify-content: center;
+  height: 24px;
+  padding: 0 18px 0 10px;
+  border-radius: 999px;
+  background: var(--core-pill-active-bg);
+  color: var(--core-pill-active-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.proto-toggle {
-  min-width: 24px !important;
-  padding: 0 6px !important;
-  font-size: 12px;
-  opacity: 0.72;
+.proto-switcher .proto-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin-top: -1.5px;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-top: 4px solid currentColor;
+  pointer-events: none;
+}
+
+.proto-switcher .proto-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.proto-switcher .proto-select option {
+  background: #ffffff;
+  color: #1a1918;
+  font-weight: 500;
+}
+
+.proto-arrow {
+  font-size: 14px;
+  padding: 0 5px !important;
+  min-width: 22px !important;
+  opacity: 0.85;
 }
 
 /* Subtle BGM Toggle Button (top-right inside shell) */

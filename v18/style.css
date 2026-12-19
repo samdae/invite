@@ -1,0 +1,356 @@
+/* V18 — Vinyl LP Player (Warm Walnut Dark & Amber) */
+:root {
+  --v18-bg: #191412;
+  --v18-surface: #241d1a;
+  --v18-cream: #f3e8d8;
+  --v18-amber: #d98c5f;
+  --v18-muted: #b09e8f;
+  --v18-line: rgba(243, 232, 216, 0.14);
+
+  --core-bg: var(--v18-bg);
+  --core-surface: var(--v18-surface);
+  --core-ink: var(--v18-cream);
+  --core-muted: var(--v18-muted);
+  --core-accent: var(--v18-amber);
+  --core-accent-ink: #191412;
+  --core-border: var(--v18-line);
+  --core-sheet-bg: #241d1a;
+  --core-sheet-ink: #f3e8d8;
+  --core-input-bg: rgba(255, 255, 255, 0.06);
+  --core-pill-bg: rgba(25, 20, 18, 0.85);
+  --core-pill-ink: #f3e8d8;
+  --core-pill-border: rgba(217, 140, 95, 0.34);
+  --core-pill-active-bg: #d98c5f;
+  --core-pill-active-ink: #191412;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.invite-canvas {
+  background: #0f0c0b;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.v18-shell {
+  height: 100vh;
+  height: 100svh;
+  background: radial-gradient(circle at top center, rgba(217, 140, 95, 0.14), transparent 46%), var(--v18-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 54px 18px 14px;
+}
+
+/* Turntable header */
+.v18-player {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--v18-surface);
+  border: 1px solid var(--v18-line);
+  margin-bottom: 12px;
+}
+
+.v18-disc-wrap {
+  position: relative;
+  width: 134px;
+  height: 92px;
+}
+
+.v18-sleeve {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.v18-vinyl {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, #111 0 2px, #211c19 2px 4px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.v18-label {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--v18-amber);
+  color: #191412;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v18-disc-wrap.is-spinning .v18-vinyl {
+  animation: v18-spin 5.5s linear infinite;
+}
+
+@keyframes v18-spin {
+  to { transform: rotate(360deg); }
+}
+
+.v18-ep {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--v18-muted);
+}
+
+.v18-ep b {
+  color: var(--v18-amber);
+}
+
+.v18-now h1 {
+  margin: 0 0 3px;
+  font-size: 19px;
+}
+
+.v18-sub {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  color: var(--v18-muted);
+}
+
+.v18-play-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--v18-amber);
+  color: #191412;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Tracks */
+.v18-tracks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.v18-tracks button {
+  height: 34px;
+  border-radius: 10px;
+  background: var(--v18-surface);
+  border: 1px solid var(--v18-line);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--v18-muted);
+}
+
+.v18-tracks button.is-active {
+  background: var(--v18-amber);
+  color: #191412;
+  border-color: var(--v18-amber);
+}
+
+.v18-stage {
+  flex: 1;
+  min-height: 0;
+  background: var(--v18-surface);
+  border: 1px solid var(--v18-line);
+  border-radius: 18px;
+  overflow-y: auto;
+  padding: 18px 16px;
+  scrollbar-width: none;
+}
+
+.v18-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.v18-panel {
+  display: none;
+}
+
+.v18-panel.is-active {
+  display: block;
+}
+
+.v18-tag {
+  margin: 0 0 4px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--v18-amber);
+  font-weight: 700;
+}
+
+.v18-panel h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.v18-prose {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(243, 232, 216, 0.86);
+}
+
+.v18-lineage {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.v18-lineage div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.v18-lineage small {
+  color: var(--v18-muted);
+}
+
+.v18-cal {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 8px 6px;
+  margin-bottom: 12px;
+}
+
+.v18-cal .cal-cell {
+  font-size: 12px;
+  aspect-ratio: 1 / 0.78;
+}
+
+.v18-cal .cal-cell.is-sun {
+  color: #e0917e;
+}
+
+.v18-cal .cal-cell.is-wedding-day span {
+  background: var(--v18-amber);
+  color: #191412;
+  font-weight: 700;
+}
+
+.v18-gal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.v18-gal .gal-card {
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.v18-addr {
+  margin: -4px 0 10px;
+  font-size: 12.5px;
+  color: var(--v18-muted);
+}
+
+.v18-map {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--v18-line);
+  margin-bottom: 8px;
+}
+
+.v18-map-nav .map-nav-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--v18-cream);
+  border-color: var(--v18-line);
+}
+
+.v18-transit {
+  margin: 10px 0 12px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: rgba(243, 232, 216, 0.82);
+}
+
+.v18-transit p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.v18-transit b {
+  color: var(--v18-amber);
+  margin-right: 4px;
+}
+
+.v18-amber-btn,
+.v18-out {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.v18-amber-btn {
+  background: var(--v18-amber);
+  color: #191412;
+}
+
+.v18-out {
+  border: 1px solid var(--v18-line);
+  color: var(--v18-cream);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.v18-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.v18-acc .acc-group {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--v18-line);
+  border-radius: 10px;
+}
+
+.v18-acc .acc-copy {
+  border-color: var(--v18-amber);
+  color: var(--v18-amber);
+}
+
+.v18-gb {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v18-gb .gb-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 10px 12px;
+}

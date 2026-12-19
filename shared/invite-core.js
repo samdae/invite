@@ -256,28 +256,35 @@
       toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
     }
 
-    /* 2. Prototype Switcher (hidden when ?clean=1) */
-    if (!isClean) {
+    /* 2. Prototype Switcher (compact for 20 templates, hidden when ?clean=1) */
+    if (isClean) {
+      document.body.classList.add("is-clean");
+    } else {
       const sw = document.createElement("nav");
       sw.className = "proto-switcher";
       sw.setAttribute("aria-label", "시안 전환");
 
-      const linksHtml = data.versions
-        .map(
-          (v) =>
-            `<a href="../${v.id}/" class="${v.id === cfg.version ? "is-active" : ""}" aria-label="${v.title} 시안 보기">${v.id}</a>`
-        )
+      const list = data.versions;
+      const curIdx = Math.max(0, list.findIndex((v) => v.id === cfg.version));
+      const prevV = list[(curIdx - 1 + list.length) % list.length];
+      const nextV = list[(curIdx + 1) % list.length];
+
+      const curLabel = list[curIdx] ? list[curIdx].label : cfg.version.toUpperCase();
+      const compactOpts = list
+        .map((v) => `<option value="../${v.id}/" ${v.id === cfg.version ? "selected" : ""}>${v.label} — ${escapeHtml(v.subtitle)}</option>`)
         .join("");
 
       sw.innerHTML = `
-        <a href="../" class="proto-hub" title="전체 시안 보기">All</a>
-        <div class="proto-links">${linksHtml}</div>
-        <button type="button" class="proto-toggle" aria-label="스위처 접기/펼치기" title="접기/펼치기">−</button>
+        <a href="../" class="proto-hub" title="전체 20개 시안 보기">All</a>
+        <a href="../${prevV.id}/" class="proto-arrow" aria-label="이전 시안 (${prevV.label})" title="${prevV.label}">‹</a>
+        <span class="proto-select-wrap" title="${curLabel} 시안 변경">
+          <span class="proto-select-label">${curLabel}</span>
+          <select class="proto-select" aria-label="시안 선택">${compactOpts}</select>
+        </span>
+        <a href="../${nextV.id}/" class="proto-arrow" aria-label="다음 시안 (${nextV.label})" title="${nextV.label}">›</a>
       `;
-      const toggleBtn = sw.querySelector(".proto-toggle");
-      toggleBtn.addEventListener("click", () => {
-        const collapsed = sw.classList.toggle("is-collapsed");
-        toggleBtn.textContent = collapsed ? "+" : "−";
+      sw.querySelector(".proto-select").addEventListener("change", (e) => {
+        window.location.href = e.target.value;
       });
       document.body.appendChild(sw);
     }

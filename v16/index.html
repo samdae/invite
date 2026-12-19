@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>이대훈 ♥ 이세형 — Planner Essentials (V16)</title>
+  <meta name="description" content="2027년 5월 15일 토요일 오후 2시 30분 · 아뜰리에 드 성수 3F 가든홀">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="이대훈 · 이세형 결혼식에 초대합니다">
+  <meta property="og:description" content="2027. 05. 15 (토) 오후 2시 30분 · 아뜰리에 드 성수">
+  <meta property="og:url" content="https://samdae.github.io/invite/v16/">
+  <meta property="og:image" content="https://samdae.github.io/invite/assets/images/og-cover.jpg">
+  <meta name="theme-color" content="#F4F7FA">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../shared/invite-core.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="invite-canvas">
+    <main class="invite-shell v16-shell">
+
+      <!-- Compact Hero Strip -->
+      <header class="v16-hero">
+        <div class="v16-avatar">
+          <img class="img-portrait" src="../assets/images/hero-editorial.jpg" alt="이대훈과 이세형">
+        </div>
+        <div class="v16-hero-text">
+          <span class="v16-chip tabular" data-cd-badge>D-DAY</span>
+          <h1>이대훈 ♥ 이세형</h1>
+          <p class="tabular">2027. 05. 15 (토) 오후 2시 30분<br>아뜰리에 드 성수 3F 가든홀</p>
+        </div>
+      </header>
+
+      <!-- Priority 1: Location & Interactive Map Card (RIGHT AT TOP) -->
+      <section class="v16-card">
+        <div class="v16-card-head">
+          <div>
+            <span class="v16-label">LOCATION &amp; MAP</span>
+            <h2>아뜰리에 드 성수 · 3F 가든홀</h2>
+          </div>
+          <button type="button" class="v16-copy-btn" data-copy-address>주소 복사</button>
+        </div>
+        <p class="v16-addr">서울특별시 성동구 연무장길 74 · Tel. 02-468-2027</p>
+        <div class="v16-map" data-venue-map></div>
+        <div class="map-nav-row v16-map-nav">
+          <a class="map-nav-btn" data-map-link="naver"><span class="map-dot" style="background:#03C75A"></span>네이버 지도</a>
+          <a class="map-nav-btn" data-map-link="kakao"><span class="map-dot" style="background:#FEE500"></span>카카오맵</a>
+          <a class="map-nav-btn" data-map-link="google"><span class="map-dot" style="background:#4285F4"></span>구글 지도</a>
+        </div>
+        <div class="v16-transit-grid">
+          <div><b>지하철</b><span>서울숲역 5번 출구 6분<br>성수역 4번 출구 9분</span></div>
+          <div><b>셔틀 · 주차</b><span>성수역 10분 간격 셔틀<br>지하주차장 2시간 무료</span></div>
+        </div>
+      </section>
+
+      <!-- Priority 2: Compact Calendar & Countdown -->
+      <section class="v16-card">
+        <div class="v16-card-head">
+          <div>
+            <span class="v16-label">CALENDAR</span>
+            <h2>2027년 5월 15일 토요일</h2>
+          </div>
+          <span class="v16-teal-pill tabular" data-cd="days">0</span>
+        </div>
+        <div class="v16-cal" data-calendar></div>
+        <p class="v16-cd" data-cd-sentence></p>
+      </section>
+
+      <!-- Priority 3: Quick Horizontal Photo Strip -->
+      <section class="v16-card v16-gal-card">
+        <div class="v16-card-head" style="padding:0 16px">
+          <span class="v16-label" style="margin:0">GALLERY · 8 CUTS</span>
+          <button type="button" class="v16-link-btn" data-gallery-open="0">크게 보기</button>
+        </div>
+        <div class="v16-strip" data-gallery-list="carousel"></div>
+      </section>
+
+      <!-- Priority 4: Quick Essentials Actions -->
+      <section class="v16-card">
+        <span class="v16-label">QUICK ACTIONS</span>
+        <div class="v16-parents">
+          <div><small>이성호 · 김정숙의 장남</small><strong>이대훈</strong></div>
+          <div><small>이준영 · 최은지의 차녀</small><strong>이세형</strong></div>
+        </div>
+        <div class="v16-actions-grid">
+          <button type="button" class="v16-primary" data-open-rsvp>참석 여부 전달</button>
+          <button type="button" data-open-contact>연락하기</button>
+          <button type="button" data-open-gb>방명록 쓰기</button>
+          <button type="button" data-share-link>청첩장 공유</button>
+        </div>
+        <div class="rsvp-status" data-rsvp-status></div>
+        <div class="v16-acc" data-accounts></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../shared/wedding-data.js"></script>
+  <script src="../shared/invite-core.js"></script>
+  <script>
+    InviteCore.init({
+      version: "v16",
+      galleryMode: "carousel",
+      mapPalette: {
+        bg: "#EDF2F7",
+        road: "#FFFFFF",
+        roadSub: "rgba(39,59,91,0.12)",
+        park: "rgba(58,125,124,0.2)",
+        ink: "#273B5B",
+        accent: "#3A7D7C",
+        pinInk: "#FFFFFF"
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+/* V11 — Open Envelope Card Suite (Dusty Rose Blush & Champagne) */
+:root {
+  --v11-bg: #fbf4f3;
+  --v11-linen: #f3e7e5;
+  --v11-wine: #8a4f57;
+  --v11-gold: #c5a276;
+  --v11-ink: #3c262a;
+  --v11-muted: #7c6266;
+  --v11-line: rgba(138, 79, 87, 0.16);
+  --v11-kr: "Gowun Batang", serif;
+
+  --core-bg: var(--v11-bg);
+  --core-surface: #ffffff;
+  --core-ink: var(--v11-ink);
+  --core-muted: var(--v11-muted);
+  --core-accent: var(--v11-wine);
+  --core-accent-ink: #fbf4f3;
+  --core-border: var(--v11-line);
+  --core-sheet-bg: #fbf4f3;
+  --core-sheet-ink: #3c262a;
+  --core-input-bg: #ffffff;
+  --core-pill-bg: rgba(251, 244, 243, 0.92);
+  --core-pill-ink: #3c262a;
+  --core-pill-border: rgba(138, 79, 87, 0.25);
+  --core-pill-active-bg: #8a4f57;
+  --core-pill-active-ink: #fbf4f3;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.invite-canvas {
+  background: #eedfdf;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.v11-shell {
+  height: 100vh;
+  height: 100svh;
+  background: var(--v11-bg);
+  display: flex;
+  flex-direction: column;
+  padding-top: 48px;
+}
+
+.v11-env-head {
+  position: relative;
+  text-align: center;
+  padding: 0 18px 10px;
+}
+
+.v11-env-flap {
+  position: relative;
+  margin: 0 -18px 12px;
+  line-height: 0;
+}
+
+.v11-seal {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--v11-gold);
+  color: #fff;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(138, 79, 87, 0.22);
+}
+
+.v11-kicker {
+  margin: 12px 0 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--v11-wine);
+  font-weight: 600;
+}
+
+.v11-env-head h1 {
+  margin: 0;
+  font-family: var(--v11-kr);
+  font-size: 21px;
+}
+
+.v11-meta {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--v11-muted);
+}
+
+.v11-meta b {
+  color: var(--v11-wine);
+}
+
+.v11-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding: 4px 18px 10px;
+  scrollbar-width: none;
+}
+
+.v11-track::-webkit-scrollbar {
+  display: none;
+}
+
+.v11-card {
+  flex: 0 0 calc(100% - 8px);
+  scroll-snap-align: center;
+  background: #ffffff;
+  border: 1px solid var(--v11-line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 26px rgba(138, 79, 87, 0.08);
+}
+
+.v11-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.v11-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.v11-photo-top {
+  flex: 1;
+  min-height: 180px;
+  overflow: hidden;
+}
+
+.v11-photo-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.v11-card-body,
+.v11-pad {
+  padding: 16px;
+}
+
+.v11-tag {
+  margin: 0 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--v11-wine);
+}
+
+.v11-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--v11-kr);
+  font-size: 18px;
+}
+
+.v11-prose {
+  margin: 0 0 10px;
+  font-family: var(--v11-kr);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #553e42;
+}
+
+.v11-lineage {
+  padding: 8px 10px;
+  background: var(--v11-linen);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.v11-lineage div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.v11-lineage small {
+  color: var(--v11-muted);
+}
+
+.v11-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.v11-fill,
+.v11-out {
+  width: 100%;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.v11-fill {
+  background: var(--v11-wine);
+  color: #fff;
+}
+
+.v11-out {
+  border: 1px solid var(--v11-line);
+  color: var(--v11-wine);
+  background: var(--v11-bg);
+}
+
+.v11-cal {
+  background: var(--v11-linen);
+  border-radius: 12px;
+  padding: 8px 6px;
+  margin-bottom: 12px;
+}
+
+.v11-cal .cal-cell {
+  font-size: 11.5px;
+  aspect-ratio: 1 / 0.78;
+}
+
+.v11-cal .cal-cell.is-sun {
+  color: var(--v11-wine);
+}
+
+.v11-cal .cal-cell.is-wedding-day span {
+  background: var(--v11-wine);
+  color: #fff;
+  font-weight: 700;
+}
+
+.v11-gal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.v11-gal .gal-card {
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.v11-addr {
+  margin: -4px 0 10px;
+  font-size: 12px;
+  color: var(--v11-muted);
+}
+
+.v11-map {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--v11-line);
+  margin-bottom: 10px;
+}
+
+.v11-map-nav .map-nav-btn {
+  background: var(--v11-bg);
+  border-radius: 999px;
+}
+
+.v11-transit {
+  margin: 10px 0 12px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #543b3f;
+}
+
+.v11-transit p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.v11-transit b {
+  color: var(--v11-wine);
+  margin-right: 4px;
+}
+
+.v11-acc .acc-group {
+  background: var(--v11-bg);
+  border: 1px solid var(--v11-line);
+  border-radius: 10px;
+}
+
+.v11-gb {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v11-gb .gb-item {
+  background: var(--v11-bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.v11-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 6px 14px 14px;
+}
+
+.v11-tabs button {
+  height: 34px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--v11-muted);
+}
+
+.v11-tabs button.is-active {
+  background: var(--v11-wine);
+  color: #fff;
+}
