@@ -183,41 +183,36 @@
     const pinInk = palette.pinInk || "#ffffff";
 
     return `
-      <svg class="venue-map-svg" viewBox="0 0 360 190" role="img" aria-label="아뜰리에 드 성수 약도" xmlns="http://www.w3.org/2000/svg">
+      <svg class="venue-map-svg" viewBox="0 0 360 190" role="img" aria-label="그래비티 조선 서울 판교 약도" xmlns="http://www.w3.org/2000/svg">
         <rect width="360" height="190" fill="${bg}"/>
-        <!-- Seoul Forest park block -->
-        <rect x="12" y="14" width="96" height="106" rx="10" fill="${park}"/>
-        <text x="60" y="64" text-anchor="middle" font-size="10" fill="${ink}" opacity="0.62" font-family="Pretendard, sans-serif">서울숲 공원</text>
-        <text x="60" y="79" text-anchor="middle" font-size="8.5" fill="${ink}" opacity="0.44" font-family="Pretendard, sans-serif">Seoul Forest</text>
-        <!-- Subtle secondary streets -->
-        <path d="M0 142 H360 M130 0 V190 M228 0 V190 M292 0 V190" stroke="${roadSub}" stroke-width="5" fill="none"/>
-        <path d="M108 56 H360" stroke="${roadSub}" stroke-width="4" fill="none"/>
+        <!-- Hyundai Dept Store Pangyo block -->
+        <rect x="234" y="16" width="110" height="84" rx="10" fill="${park}"/>
+        <text x="289" y="54" text-anchor="middle" font-size="9.5" fill="${ink}" opacity="0.68" font-family="Pretendard, sans-serif">현대백화점</text>
+        <text x="289" y="68" text-anchor="middle" font-size="8.5" fill="${ink}" opacity="0.5" font-family="Pretendard, sans-serif">판교점</text>
+        <!-- Secondary streets -->
+        <path d="M0 144 H360 M84 0 V190 M220 0 V190" stroke="${roadSub}" stroke-width="5" fill="none"/>
+        <path d="M0 54 H228" stroke="${roadSub}" stroke-width="4" fill="none"/>
         <!-- Main roads -->
-        <path d="M0 100 L145 96 L360 96" stroke="${road}" stroke-width="11" fill="none"/>
-        <path d="M180 0 V190" stroke="${road}" stroke-width="10" fill="none"/>
-        <text x="275" y="99.5" text-anchor="middle" font-size="8.5" fill="${ink}" opacity="0.58" font-family="Pretendard, sans-serif">연무장길</text>
-        <text x="180" y="176" text-anchor="middle" font-size="8" fill="${ink}" opacity="0.48" font-family="Pretendard, sans-serif">성수이로</text>
-        <!-- Station badges -->
-        <g transform="translate(88, 134)">
-          <rect x="-34" y="-11" width="68" height="22" rx="11" fill="${road}" stroke="${roadSub}" stroke-width="1"/>
-          <circle cx="-22" cy="0" r="4" fill="#E6A92E"/>
-          <text x="4" y="3.5" text-anchor="middle" font-size="9" font-weight="600" fill="${ink}" font-family="Pretendard, sans-serif">서울숲역</text>
-        </g>
-        <g transform="translate(306, 134)">
-          <rect x="-32" y="-11" width="64" height="22" rx="11" fill="${road}" stroke="${roadSub}" stroke-width="1"/>
-          <circle cx="-20" cy="0" r="4" fill="#3CB44A"/>
-          <text x="4" y="3.5" text-anchor="middle" font-size="9" font-weight="600" fill="${ink}" font-family="Pretendard, sans-serif">성수역</text>
+        <path d="M0 106 H360" stroke="${road}" stroke-width="11" fill="none"/>
+        <path d="M156 0 V190" stroke="${road}" stroke-width="10" fill="none"/>
+        <text x="74" y="109.5" text-anchor="middle" font-size="8.2" fill="${ink}" opacity="0.58" font-family="Pretendard, sans-serif">판교역로146번길</text>
+        <text x="156" y="178" text-anchor="middle" font-size="8" fill="${ink}" opacity="0.48" font-family="Pretendard, sans-serif">판교역로</text>
+        <!-- Pangyo Station badge -->
+        <g transform="translate(274, 144)">
+          <rect x="-52" y="-12" width="104" height="24" rx="12" fill="${road}" stroke="${roadSub}" stroke-width="1"/>
+          <circle cx="-36" cy="0" r="4" fill="#D4003B"/>
+          <circle cx="-25" cy="0" r="4" fill="#003DA5"/>
+          <text x="10" y="3.5" text-anchor="middle" font-size="9" font-weight="600" fill="${ink}" font-family="Pretendard, sans-serif">판교역 3번출구</text>
         </g>
         <!-- Walk route dashed -->
-        <path d="M112 124 Q148 112 180 96" stroke="${accent}" stroke-width="1.4" stroke-dasharray="3 3" fill="none" opacity="0.65"/>
-        <path d="M276 124 Q225 112 180 96" stroke="${accent}" stroke-width="1.4" stroke-dasharray="3 3" fill="none" opacity="0.65"/>
+        <path d="M222 140 Q188 124 156 106" stroke="${accent}" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="0.72"/>
         <!-- Venue pin -->
-        <g transform="translate(180, 74)">
-          <circle cx="0" cy="18" r="14" fill="${accent}" opacity="0.16"/>
+        <g transform="translate(156, 78)">
+          <circle cx="0" cy="18" r="14" fill="${accent}" opacity="0.18"/>
           <path d="M0 -18 C-11 -18 -18 -9.5 -18 0 C-18 11 0 22 0 22 C0 22 18 11 18 0 C18 -9.5 11 -18 0 -18 Z" fill="${accent}"/>
           <circle cx="0" cy="-1" r="5.5" fill="${pinInk}"/>
-          <rect x="-54" y="-44" width="108" height="20" rx="10" fill="${accent}"/>
-          <text x="0" y="-30.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="${pinInk}" font-family="Pretendard, sans-serif">아뜰리에 드 성수</text>
+          <rect x="-74" y="-44" width="148" height="20" rx="10" fill="${accent}"/>
+          <text x="0" y="-30.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="${pinInk}" font-family="Pretendard, sans-serif">그래비티 조선 서울 판교</text>
         </g>
       </svg>
     `;
@@ -493,11 +488,11 @@
     });
 
     /* 7. Venue Map & Navigation Links */
-    const encodedAddr = encodeURIComponent(data.venue.address);
+    const encodedQuery = encodeURIComponent(data.venue.searchQuery || data.venue.address);
     const navUrls = {
-      naver: `https://map.naver.com/p/search/${encodedAddr}`,
-      kakao: `https://map.kakao.com/link/search/${encodedAddr}`,
-      google: `https://www.google.com/maps/search/?api=1&query=${encodedAddr}`
+      naver: `https://map.naver.com/p/search/${encodedQuery}`,
+      kakao: `https://map.kakao.com/link/search/${encodedQuery}`,
+      google: `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`
     };
 
     document.querySelectorAll("[data-venue-map]").forEach((el) => {

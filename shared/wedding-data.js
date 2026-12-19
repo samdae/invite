@@ -35,33 +35,33 @@ window.WEDDING_DATA = {
   },
 
   event: {
-    isoDate: "2027-05-15T14:30:00+09:00",
+    isoDate: "2027-02-13T18:00:00+09:00",
     year: 2027,
-    month: 5,
-    day: 15,
-    monthEn: "May",
-    monthEnUpper: "MAY",
+    month: 2,
+    day: 13,
+    monthEn: "February",
+    monthEnUpper: "FEBRUARY",
     weekdayKo: "토요일",
     weekdayShortKo: "토",
     weekdayEn: "Saturday",
-    timeKo: "오후 2시 30분",
-    dateDot: "2027. 05. 15",
-    dateSlash: "2027 / 05 / 15",
-    dateFilm: "'27 05 15",
-    time24: "14:30"
+    timeKo: "오후 6시",
+    dateDot: "2027. 02. 13",
+    dateSlash: "2027 / 02 / 13",
+    dateFilm: "'27 02 13",
+    time24: "18:00"
   },
 
   venue: {
-    name: "아뜰리에 드 성수",
-    enName: "Atelier de Seongsu",
-    hall: "3F 가든홀",
-    address: "서울특별시 성동구 연무장길 74",
-    tel: "02-468-2027",
-    searchQuery: "성수동 연무장길 74",
+    name: "그래비티 조선 서울 판교",
+    enName: "Gravity Josun Seoul Pangyo",
+    hall: "B1 스페이스 볼룸",
+    address: "경기도 성남시 분당구 판교역로 146번길 2",
+    tel: "031-539-4800",
+    searchQuery: "그래비티 조선 서울 판교",
     transit: {
-      subway: "수인분당선 서울숲역 5번 출구 도보 6분 · 2호선 성수역 4번 출구 도보 9분",
-      shuttle: "성수역 4번 출구 앞 예식 1시간 전부터 10분 간격 셔틀버스 운행",
-      parking: "건물 내 지하주차장 이용 가능 (하객 2시간 무료 주차 등록)"
+      subway: "신분당선 · 경강선 판교역 3번 출구 도보 3분",
+      shuttle: "판교역 · 현대백화점 판교점 정류장 하차 도보 2분",
+      parking: "호텔 지하주차장 이용 가능 (하객 무료 주차 등록)"
     }
   },
 
@@ -112,19 +112,19 @@ window.WEDDING_DATA = {
 
   schedule: [
     {
-      time: "14:00",
+      time: "17:30",
       title: "Welcome Reception",
       desc: "웰컴 드링크 & 포토테이블"
     },
     {
-      time: "14:30",
+      time: "18:00",
       title: "Wedding Ceremony",
       desc: "본식 세레머니 · 서약 및 성혼선언"
     },
     {
-      time: "15:10",
+      time: "18:40",
       title: "Dinner & Toast",
-      desc: "가든 피로연 및 식사 (3F 다이닝홀)"
+      desc: "저녁 피로연 및 식사 (B1 스페이스 볼룸)"
     }
   ],
 
@@ -294,7 +294,7 @@ window.WEDDING_DATA = {
       desc: "옵시디언 다크 톤과 샴페인 골드 라인, 영화 포스터 풀블리드 히어로로 연출한 저녁 리셉션 무드.",
       tags: ["다크무드", "시네마틱", "골드포일"],
       palette: ["#0E0D0C", "#171513", "#D8C198", "#F5EFE6"],
-      hero: "assets/images/hero-evening.jpg",
+      hero: "assets/images/v5-main-couple.jpg",
       path: "v5/"
     },
     {
